@@ -2,12 +2,14 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 
-const BirthdayQuest = ({ onComplete }) => {
+const BirthdayQuest = ({ onComplete, onInteract }) => {
   const [stage, setStage] = useState('balloons'); // balloons, blackout, cake
   const [poppedCount, setPoppedCount] = useState(0);
   
   // Confetti effect when popping balloons
   const popBalloon = (e) => {
+    if (onInteract) onInteract(); // Start music on first click
+
     const rect = e.target.getBoundingClientRect();
     const x = (rect.left + rect.width / 2) / window.innerWidth;
     const y = (rect.top + rect.height / 2) / window.innerHeight;
@@ -61,9 +63,7 @@ const BirthdayQuest = ({ onComplete }) => {
 
             {/* Balloons */}
             {[...Array(3)].map((_, i) => (
-             !((poppedCount > i)) && (
-                <Balloon key={i} delay={i * 0.5} onClick={popBalloon} />
-              )
+              <Balloon key={i} delay={i * 0.5} onClick={popBalloon} />
             ))}
           </div>
         )}
